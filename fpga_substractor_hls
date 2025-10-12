@@ -1,0 +1,11 @@
+#include <ap_int.h>  // Header for arbitrary precision integer types
+
+// Top-level function for HLS
+void subtract_16bit(ap_int<16> a, ap_int<16> b, ap_int<16> &result) {
+    #pragma HLS INTERFACE s_axilite port=a       // AXI-lite interface for input 'a'
+    #pragma HLS INTERFACE s_axilite port=b       // AXI-lite interface for input 'b'
+    #pragma HLS INTERFACE s_axilite port=result  // AXI-lite interface for output 'result'
+    #pragma HLS INTERFACE s_axilite port=return  // AXI-lite interface for control
+
+    result = a - b;  // Core subtraction logic
+}
